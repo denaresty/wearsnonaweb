@@ -1,0 +1,1716 @@
+bash
+
+cat > /home/claude/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Wears Nona – Soft feminine fashion. Koleksi Aluna Pleats & Naya Pleats."/>
+<title>Wears Nona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════ */
+:root{
+  --ink:#24191C;
+
+  --petal:#C64573;
+  --petal-muted:#F0B6CA;
+
+  --blush:#FFF3F7;
+  --cream:#FFFDFC;
+  --warm:#FAECEF;
+
+  --stone:#77676B;
+  --stone-light:#DED0D4;
+
+  --line:#F4E4E8;
+
+  --white:#FFFFFF;
+
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Inter', system-ui, sans-serif;
+}
+/* ═══════════════════════════════════
+   BASE
+═══════════════════════════════════ */
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:hidden;
+  line-height:1.65;
+  letter-spacing:.01em;
+  font-weight:400;
+}
+
+img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+button,
+a{
+  font-family:var(--sans);
+  cursor:pointer;
+  text-decoration:none;
+  transition:
+    color .35s ease,
+    background .35s ease,
+    border-color .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+::selection{
+  background:var(--petal);
+  color:#fff;
+}
+
+::-webkit-scrollbar{
+  width:6px;
+}
+
+::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(
+    180deg,
+    var(--petal),
+    var(--petal-muted)
+  );
+  border-radius:999px;
+}
+
+/* ═══════════════════════════════════
+   SPA PAGES
+═══════════════════════════════════ */
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+
+#nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:100;
+
+  height:72px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 clamp(1.5rem,5vw,4rem);
+
+  transition:
+    background .45s ease,
+    backdrop-filter .45s ease,
+    box-shadow .45s ease;
+}
+
+#nav.solid{
+
+  background:rgba(255,252,251,.90);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 8px 30px rgba(40,20,30,.05),
+    0 1px 0 rgba(255,255,255,.65);
+
+  border-bottom:1px solid rgba(255,255,255,.35);
+}
+
+/* ═══════════════════════════════════
+   LOGO
+═══════════════════════════════════ */
+
+.nav-logo{
+  font-family:var(--serif);
+  font-size:1.45rem;
+  font-weight:400;
+
+  letter-spacing:.18em;
+
+  color:var(--white);
+
+  cursor:pointer;
+
+  transition:
+    color .35s ease,
+    transform .35s ease;
+}
+
+.nav-logo:hover{
+  transform:translateY(-1px);
+}
+
+.nav-logo em{
+  font-style:italic;
+  color:rgba(255,255,255,.60);
+}
+
+#nav.solid .nav-logo{
+  color:var(--ink);
+}
+
+#nav.solid .nav-logo em{
+  color:var(--petal);
+}
+
+/* ═══════════════════════════════════
+   RIGHT NAV
+═══════════════════════════════════ */
+
+.nav-r{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+/* ═══════════════════════════════════
+   CART BUTTON
+═══════════════════════════════════ */
+
+.nav-cart{
+
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+
+  padding:.6rem 1.15rem;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.10);
+
+  border:1px solid rgba(255,255,255,.18);
+
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  color:var(--white);
+
+  font-size:.66rem;
+  font-weight:500;
+
+  letter-spacing:.18em;
+  text-transform:uppercase;
+
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    color .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+#nav.solid .nav-cart{
+
+  background:var(--ink);
+
+  border-color:var(--ink);
+
+  color:var(--cream);
+}
+
+.nav-cart:hover{
+
+  background:var(--petal);
+
+  border-color:var(--petal);
+
+  color:#fff;
+
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(184,79,114,.22);
+}
+
+/* ═══════════════════════════════════
+   CART COUNT
+═══════════════════════════════════ */
+
+.cart-bubble{
+
+  width:18px;
+  height:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background:var(--petal);
+
+  color:#fff;
+
+  font-size:.55rem;
+  font-weight:600;
+
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.20),
+    0 8px 18px rgba(184,79,114,.28);
+    }
+
+/* ═══════════════════════════════════
+   PAGE — HOME
+═══════════════════════════════════ */
+
+/* ── HERO ── */
+#hero{
+  position:relative;height:100svh;min-height:640px;
+  display:grid;grid-template-columns:58% 42%;
+  overflow:hidden;
+}
+@media(max-width:768px){#hero{grid-template-columns:1fr;height:auto;}}
+
+/* Left: full-bleed image */
+.hero-img-side{
+  position:relative;overflow:hidden;background:var(--blush);
+}
+.hero-img-side img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform 8s ease;
+}
+.hero-img-side:hover img{transform:scale(1.04);}
+@media(max-width:768px){.hero-img-side{height:65svh;}}
+
+/* floating editorial label bottom-left of hero image */
+.hero-img-caption{
+  position:absolute;bottom:2rem;left:2rem;
+  font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  display:flex;align-items:center;gap:.5rem;
+}
+.hero-img-caption::before{content:'';width:24px;height:1px;background:rgba(255,255,255,.4);}
+
+/* Right: text column */
+.hero-text-side{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(2rem,6vw,5rem) clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem);
+  background:var(--cream);position:relative;
+}
+@media(max-width:768px){.hero-text-side{padding:2.5rem 1.5rem 3rem;}}
+
+/* large serif number decoration */
+.hero-deco-num{
+  position:absolute;top:2.5rem;right:2rem;
+  font-family:var(--serif);font-size:clamp(5rem,12vw,10rem);font-weight:300;
+  color:var(--line);line-height:1;pointer-events:none;user-select:none;
+  letter-spacing:-.04em;
+}
+.hero-season{
+  font-size:.55rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--petal);margin-bottom:1.8rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.hero-season::before{content:'';width:32px;height:1px;background:var(--petal);}
+
+.hero-headline{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(3.2rem,6vw,6rem);line-height:.9;
+  color:var(--ink);letter-spacing:-.02em;
+}
+.hero-headline em{font-style:italic;color:var(--petal);}
+.hero-headline span{display:block;}
+
+.hero-sub{
+  font-size:clamp(.75rem,.85vw,.82rem);color:var(--stone);
+  line-height:1.85;max-width:320px;margin-top:1.8rem;font-weight:300;
+}
+.hero-actions{
+  display:flex;gap:.75rem;margin-top:2.4rem;flex-wrap:wrap;
+}
+.btn-dark{
+  background:var(--ink);color:var(--cream);border:none;
+  padding:.82rem 1.9rem;border-radius:999px;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  transition:background .22s,transform .15s;
+}
+.btn-dark:hover{background:var(--petal);transform:translateX(3px);}
+.btn-outline{
+  background:none;color:var(--ink);
+  border:1.5px solid var(--line);
+  padding:.82rem 1.9rem;border-radius:999px;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  transition:all .22s;
+}
+.btn-outline:hover{border-color:var(--petal);color:var(--petal);}
+
+/* ── MARQUEE ── */
+.marquee{
+  background:var(--ink);overflow:hidden;white-space:nowrap;
+  padding:.65rem 0;
+}
+.marquee-track{
+  display:inline-flex;gap:2.5rem;
+  animation:scroll-left 24s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused;}
+.mi{
+  font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(250,247,244,.45);display:flex;align-items:center;gap:2.5rem;
+}
+.mi-dot{color:var(--petal);font-size:.4rem;}
+@keyframes scroll-left{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── COLLECTION ── */
+.col-section{padding:clamp(5rem,9vw,9rem) clamp(1.25rem,5vw,3.5rem);}
+.col-header{
+  display:grid;grid-template-columns:1fr auto;align-items:end;
+  margin-bottom:3rem;
+  border-bottom:1px solid var(--line);padding-bottom:1.5rem;
+}
+.col-eyebrow{
+  font-size:.55rem;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--petal);margin-bottom:.6rem;
+}
+.col-title{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1;
+}
+.col-count{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;color:var(--line);letter-spacing:-.04em;
+  align-self:flex-start;
+}
+
+/* product grid: 2 cols on mobile, 3+ on large */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(.75rem,2vw,1.5rem);
+}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:1280px){.pgrid{grid-template-columns:repeat(4,1fr);}}
+
+.pcard{cursor:pointer;position:relative;}
+.pcard-img{
+  aspect-ratio:2/3;overflow:hidden;
+  background:var(--blush);
+  position:relative;
+}
+.pcard-img img{
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.pcard:hover .pcard-img img{transform:scale(1.06);}
+.pcard-badge{
+  position:absolute;top:.65rem;left:.65rem;
+  padding:.22rem .65rem;border-radius:999px;
+  font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  z-index:2;
+}
+.b-best{background:var(--ink);color:var(--cream);}
+.b-new{background:var(--petal);color:white;}
+
+.pcard-cta{
+  position:absolute;inset:auto .65rem .65rem;
+  background:rgba(250,247,244,.92);backdrop-filter:blur(6px);
+  border:none;border-radius:8px;padding:.6rem;
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .25s,transform .25s;
+}
+.pcard:hover .pcard-cta{opacity:1;transform:translateY(0);}
+
+.pcard-body{padding:.75rem .1rem 0;}
+.pcard-name{
+  font-family:var(--serif);font-size:clamp(.95rem,1.5vw,1.1rem);font-weight:400;
+}
+.pcard-sub{font-size:.65rem;color:var(--stone);margin-top:.15rem;}
+.pcard-price{font-size:.82rem;font-weight:500;margin-top:.4rem;}
+.pcard-from{font-size:.62rem;font-weight:300;color:var(--stone);}
+
+/* ── EDITORIAL BANNER ── */
+.ed-banner{
+  display:grid;grid-template-columns:45% 55%;
+  min-height:540px;overflow:hidden;
+}
+@media(max-width:640px){.ed-banner{grid-template-columns:1fr;}}
+.ed-img{background:var(--blush);overflow:hidden;min-height:360px;}
+.ed-img img{transition:transform 6s ease;}
+.ed-img:hover img{transform:scale(1.03);}
+.ed-body{
+  background:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,7vw,6rem) clamp(2.5rem,5vw,5rem);
+}
+.ed-eyebrow{
+  font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--petal);margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.ed-eyebrow::before{content:'';width:20px;height:1px;background:var(--petal);}
+.ed-title{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2rem,4vw,3.4rem);line-height:1.0;
+  color:var(--cream);letter-spacing:-.01em;
+}
+.ed-title em{font-style:italic;color:var(--petal);}
+.ed-body-text{
+  font-size:.78rem;color:rgba(250,247,244,.5);
+  line-height:1.85;margin-top:1.4rem;max-width:340px;font-weight:300;
+}
+.ed-link{
+  margin-top:2.2rem;display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--cream);background:none;border:1px solid rgba(250,247,244,.2);
+  padding:.65rem 1.5rem;border-radius:999px;
+  transition:all .22s;align-self:flex-start;
+}
+.ed-link:hover{border-color:var(--petal);color:var(--petal);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  padding:clamp(3rem,6vw,5rem) clamp(1.25rem,5vw,3.5rem) 2rem;
+}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;}
+@media(max-width:600px){.foot-grid{grid-template-columns:1fr;gap:2rem;}}
+.foot-logo{font-family:var(--serif);font-size:1.45rem;font-weight:300;color:var(--cream);}
+.foot-logo em{color:var(--petal);font-style:italic;}
+.foot-tag{font-size:.72rem;color:rgba(250,247,244,.35);margin-top:.5rem;line-height:1.65;}
+.foot-h{font-size:.54rem;letter-spacing:.32em;text-transform:uppercase;color:var(--petal);margin-bottom:1rem;}
+.foot-a{
+  display:block;font-size:.75rem;color:rgba(250,247,244,.4);
+  margin-bottom:.5rem;transition:color .2s;background:none;border:none;text-align:left;
+}
+.foot-a:hover{color:var(--cream);}
+.foot-bottom{
+  border-top:1px solid rgba(250,247,244,.07);
+  margin-top:3rem;padding-top:1.5rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.foot-copy{font-size:.58rem;color:rgba(250,247,244,.2);letter-spacing:.05em;}
+
+/* ═══════════════════════════════════
+   PAGE — PRODUCT DETAIL
+═══════════════════════════════════ */
+#page-product{background:var(--cream);}
+.pdp-layout{
+  display:grid;grid-template-columns:55% 45%;
+  min-height:100svh;
+}
+@media(max-width:800px){.pdp-layout{grid-template-columns:1fr;}}
+
+/* ── GALLERY ── */
+.gal-col{position:relative;}
+@media(min-width:801px){.gal-col{position:sticky;top:0;height:100svh;}}
+
+/* desktop: thumbnail strip left + main image */
+.gal-desktop{height:100%;display:flex;gap:0;}
+@media(max-width:800px){.gal-desktop{display:none;}}
+
+.gal-thumbs{
+  width:72px;flex-shrink:0;
+  display:flex;flex-direction:column;gap:4px;
+  overflow-y:auto;padding:4px;
+  scrollbar-width:none;
+}
+.gal-thumbs::-webkit-scrollbar{display:none;}
+.gal-thumb{
+  width:64px;height:80px;flex-shrink:0;border-radius:6px;overflow:hidden;
+  border:1.5px solid transparent;cursor:pointer;
+  transition:border-color .2s,opacity .2s;opacity:.55;
+}
+.gal-thumb.active{border-color:var(--petal);opacity:1;}
+.gal-thumb:hover{opacity:.85;}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;}
+
+.gal-main{flex:1;overflow:hidden;position:relative;}
+.gal-main-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:opacity .35s;
+}
+.gal-main-img.fade{opacity:0;}
+
+/* desktop nav arrows */
+.gal-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(250,247,244,.88);backdrop-filter:blur(4px);
+  border:1px solid rgba(0,0,0,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;cursor:pointer;transition:all .2s;z-index:5;
+  box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+.gal-arrow:hover{background:white;box-shadow:0 4px 20px rgba(0,0,0,.12);}
+.gal-arrow-l{left:.75rem;}
+.gal-arrow-r{right:.75rem;}
+
+/* mobile: horizontal swipe carousel */
+.gal-mobile{display:none;position:relative;}
+@media(max-width:800px){.gal-mobile{display:block;}}
+.gal-swipe{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
+  aspect-ratio:3/4;
+}
+.gal-swipe::-webkit-scrollbar{display:none;}
+.gal-swipe-item{
+  flex-shrink:0;width:100%;scroll-snap-align:start;overflow:hidden;
+}
+.gal-swipe-item img{width:100%;height:100%;object-fit:cover;}
+.gal-dots{
+  display:flex;justify-content:center;gap:.35rem;
+  position:absolute;bottom:.75rem;left:0;right:0;
+}
+.gal-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.4);border:none;
+  transition:background .2s,transform .2s;cursor:pointer;
+}
+.gal-dot.active{background:white;transform:scale(1.3);}
+
+/* ── PDP INFO ── */
+.pdp-info-col{
+  padding:clamp(5rem,8vw,7rem) clamp(1.5rem,4vw,3.5rem) 4rem;
+  overflow-y:auto;
+}
+@media(max-width:800px){.pdp-info-col{padding:2rem 1.25rem 4rem;}}
+
+.pdp-crumb{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--stone-light);
+  margin-bottom:2rem;
+}
+.pdp-crumb button{
+  background:none;border:none;color:var(--stone-light);
+  font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;
+  transition:color .2s;padding:0;
+}
+.pdp-crumb button:hover{color:var(--petal);}
+.crumb-sep{opacity:.4;font-size:.65rem;}
+
+.pdp-tag{
+  font-size:.54rem;letter-spacing:.35em;text-transform:uppercase;color:var(--petal);
+  display:flex;align-items:center;gap:.5rem;
+}
+.pdp-tag::before{content:'';width:18px;height:1px;background:var(--petal);}
+.pdp-h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2rem,3.5vw,3rem);line-height:.95;
+  margin-top:.5rem;letter-spacing:-.02em;
+}
+.pdp-price-wrap{margin-top:1.1rem;display:flex;align-items:baseline;gap:.5rem;}
+.pdp-price{font-size:1.15rem;font-weight:500;}
+.pdp-price-from{font-size:.68rem;color:var(--stone);font-weight:300;}
+
+.pdp-divider{height:1px;background:var(--line);margin:1.6rem 0;}
+
+/* variant section */
+.var-hd{
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);
+  margin-bottom:.6rem;display:flex;justify-content:space-between;
+}
+.var-hd span:last-child{color:var(--petal);}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.25rem;}
+.pill{
+  padding:.42rem .95rem;border:1.5px solid var(--line);border-radius:999px;
+  font-size:.72rem;background:white;color:var(--ink);
+  transition:all .2s;
+}
+.pill:hover{border-color:var(--petal-muted);}
+.pill.on{background:var(--ink);border-color:var(--ink);color:white;}
+
+/* qty */
+.qty-wrap{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;}
+.qty-box{
+  display:flex;align-items:center;
+  border:1.5px solid var(--line);border-radius:999px;overflow:hidden;
+}
+.qb{
+  width:34px;height:34px;background:none;border:none;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;
+  transition:background .15s;color:var(--ink);
+}
+.qb:hover{background:var(--blush);}
+.qv{font-size:.8rem;min-width:24px;text-align:center;}
+
+.atc{
+  width:100%;padding:1rem;background:var(--ink);color:var(--cream);
+  border:none;border-radius:12px;
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  transition:background .22s;
+}
+.atc:hover{background:var(--petal);}
+.atc:disabled{background:var(--stone);cursor:not-allowed;}
+
+/* accordion */
+.acc-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 0;border-top:1px solid var(--line);cursor:pointer;
+}
+.acc-row:last-child{border-bottom:1px solid var(--line);}
+.acc-key{font-size:.72rem;letter-spacing:.05em;}
+.acc-ico{
+  font-size:.7rem;color:var(--stone);
+  transition:transform .25s;font-weight:300;line-height:1;
+}
+.acc-ico.open{transform:rotate(45deg);}
+.acc-body{
+  font-size:.76rem;color:var(--stone);line-height:1.75;
+  max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;
+}
+.acc-body.open{max-height:300px;padding-bottom:.9rem;}
+
+/* ═══════════════════════════════════
+   PAGE — CART / CHECKOUT
+═══════════════════════════════════ */
+#page-cart{background:#f4efeb;min-height:100svh;}
+.cart-topbar{
+  background:white;border-bottom:1px solid var(--line);
+  height:60px;display:flex;align-items:center;gap:1rem;
+  padding:0 clamp(1.25rem,5vw,3.5rem);
+  position:sticky;top:0;z-index:30;
+}
+.cart-back{
+  background:none;border:1.5px solid var(--line);border-radius:999px;
+  padding:.38rem .85rem;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);transition:all .2s;
+}
+.cart-back:hover{border-color:var(--petal);color:var(--petal);}
+.cart-topbar-brand{font-family:var(--serif);font-size:1.2rem;font-weight:300;}
+.cart-topbar-brand em{color:var(--petal);font-style:italic;}
+
+.cart-wrap{
+  display:grid;grid-template-columns:1fr 390px;gap:1.5rem;
+  padding:1.75rem clamp(1.25rem,5vw,3.5rem) 5rem;
+  max-width:1160px;margin:0 auto;
+}
+@media(max-width:880px){.cart-wrap{grid-template-columns:1fr;}}
+
+.cpanel{background:white;border-radius:16px;padding:1.6rem;box-shadow:0 1px 20px rgba(22,16,13,.05);}
+.cpanel+.cpanel{margin-top:1.25rem;}
+.cpanel-h{
+  font-family:var(--serif);font-size:1.1rem;font-weight:400;
+  padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem;
+}
+
+/* cart item */
+.ci{display:flex;gap:.9rem;padding:.85rem 0;border-bottom:1px solid #f0e8e4;}
+.ci:last-child{border-bottom:none;}
+.ci-img{
+  width:68px;height:85px;flex-shrink:0;border-radius:8px;overflow:hidden;
+  background:var(--blush);
+}
+.ci-img img{width:100%;height:100%;object-fit:cover;}
+.ci-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+.ci-name{font-size:.85rem;font-weight:500;line-height:1.25;}
+.ci-meta{font-size:.68rem;color:var(--stone);margin-top:.15rem;}
+.ci-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;}
+.ci-price{font-size:.85rem;font-weight:500;}
+.ci-qty-ctrl{display:flex;align-items:center;gap:.35rem;}
+.cqb{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);
+  background:none;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.cqb:hover{border-color:var(--petal);color:var(--petal);}
+.cqv{font-size:.75rem;min-width:16px;text-align:center;}
+.ci-del{
+  font-size:.58rem;color:var(--stone-light);text-decoration:underline;
+  text-underline-offset:2px;background:none;border:none;
+  transition:color .15s;margin-top:.25rem;align-self:flex-start;
+}
+.ci-del:hover{color:var(--petal);}
+
+/* form */
+.fld{margin-bottom:1rem;}
+.fld label{
+  display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--stone);margin-bottom:.38rem;
+}
+.fld input,.fld select,.fld textarea{
+  width:100%;padding:.75rem .9rem;
+  border:1.5px solid var(--line);border-radius:10px;
+  font-family:var(--sans);font-size:.82rem;color:var(--ink);
+  background:white;outline:none;transition:border-color .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--petal);}
+.fld textarea{min-height:70px;resize:vertical;}
+.fld select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a7570'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .9rem center;padding-right:2rem;
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+@media(max-width:440px){.frow{grid-template-columns:1fr;}}
+
+/* payment */
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem;}
+.pay-opt{
+  border:1.5px solid var(--line);border-radius:10px;
+  padding:.75rem .5rem;text-align:center;cursor:pointer;transition:all .2s;
+}
+.pay-opt:hover{border-color:var(--petal-muted);}
+.pay-opt.on{border-color:var(--petal);background:#fdf3f1;}
+.pay-opt-logo{font-size:.65rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.pay-opt-sub{font-size:.52rem;color:var(--stone);margin-top:.15rem;letter-spacing:.05em;}
+
+.pay-info{
+  background:var(--warm);border-radius:10px;padding:.9rem 1rem;
+  margin-bottom:.85rem;display:none;
+}
+.pay-info.show{display:block;}
+.pay-info-bank{font-size:.58rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--stone);}
+.pay-info-num{font-size:1.05rem;font-weight:500;margin-top:.2rem;letter-spacing:.06em;}
+.pay-info-name{font-size:.65rem;color:var(--stone);margin-top:.1rem;}
+.copy-btn{
+  margin-top:.5rem;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--ink);color:white;border:none;border-radius:999px;
+  padding:.28rem .8rem;cursor:pointer;transition:background .2s;
+}
+.copy-btn:hover{background:var(--petal);}
+.qris-box{
+  margin-top:.5rem;background:white;border-radius:8px;padding:1rem;text-align:center;
+}
+.qris-box img{width:140px;height:140px;object-fit:contain;margin:0 auto;}
+.qris-hint{font-size:.6rem;color:var(--stone);margin-top:.5rem;line-height:1.5;}
+
+/* upload */
+.upzone{
+  border:2px dashed var(--line);border-radius:12px;
+  padding:2rem;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.upzone:hover,.upzone.drag{border-color:var(--petal);background:#fdf3f1;}
+.upzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.up-ico{
+  width:36px;height:36px;border-radius:50%;background:var(--warm);
+  display:flex;align-items:center;justify-content:center;margin:0 auto .6rem;
+}
+.up-ico svg{width:16px;height:16px;stroke:var(--stone);}
+.up-txt{font-size:.72rem;color:var(--stone);}
+.up-sub{font-size:.6rem;color:var(--stone-light);margin-top:.2rem;}
+#proof-wrap{display:none;margin-top:.75rem;position:relative;}
+#proof-wrap img{width:100%;max-height:160px;object-fit:contain;border-radius:8px;border:1px solid var(--line);}
+.proof-rm{
+  position:absolute;top:5px;right:5px;background:white;
+  border:1px solid var(--line);border-radius:50%;
+  width:22px;height:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;box-shadow:0 1px 6px rgba(0,0,0,.1);
+}
+
+/* summary */
+.sum-row{display:flex;justify-content:space-between;font-size:.76rem;color:var(--stone);padding:.32rem 0;}
+.sum-divider{height:1px;background:var(--line);margin:.6rem 0;}
+.sum-total{display:flex;justify-content:space-between;font-size:.95rem;font-weight:500;padding:.3rem 0;}
+.submit{
+  width:100%;margin-top:1.2rem;padding:.95rem;
+  background:var(--ink);color:var(--cream);border:none;border-radius:10px;
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  transition:background .22s;
+}
+.submit:hover{background:var(--petal);}
+.submit:disabled{background:var(--stone);cursor:not-allowed;}
+.submit-note{font-size:.58rem;color:var(--stone-light);text-align:center;margin-top:.6rem;line-height:1.5;}
+
+/* ═══════════════════════════════════
+   SUCCESS MODAL
+═══════════════════════════════════ */
+#success{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(22,16,13,.7);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#success.open{opacity:1;pointer-events:all;}
+.scard{
+  background:white;border-radius:24px;
+  padding:clamp(2rem,5vw,3rem) clamp(2rem,5vw,2.5rem);
+  max-width:400px;width:90%;text-align:center;
+  transform:scale(.96);transition:transform .35s;
+}
+#success.open .scard{transform:scale(1);}
+.s-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--warm);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.2rem;
+}
+.s-icon svg{width:22px;height:22px;stroke:var(--petal);stroke-width:2;}
+.s-title{font-family:var(--serif);font-size:1.7rem;font-weight:300;}
+.s-sub{font-size:.75rem;color:var(--stone);margin-top:.5rem;line-height:1.7;}
+.s-box{
+  background:var(--warm);border-radius:10px;padding:.9rem 1rem;
+  margin:1.4rem 0;font-size:.7rem;color:var(--stone);line-height:1.6;
+}
+.s-oid{font-size:.95rem;font-weight:500;color:var(--ink);margin-bottom:.2rem;letter-spacing:.04em;}
+.s-btn{
+  background:var(--ink);color:white;border:none;border-radius:999px;
+  padding:.75rem 1.8rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:background .22s;
+}
+.s-btn:hover{background:var(--petal);}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+#toast{
+  position:fixed;bottom:1.5rem;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:var(--cream);
+  padding:.65rem 1.5rem;border-radius:999px;
+  font-size:.7rem;opacity:0;transition:all .28s;
+  z-index:600;pointer-events:none;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(0,0,0,.18);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══════════════════════════════════
+   UTILITY
+═══════════════════════════════════ */
+.hidden{display:none!important;}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+  NAV
+════════════════════════════════ -->
+<nav id="nav">
+  <span class="nav-logo" onclick="goHome()">wears.<em>nona</em></span>
+  <div class="nav-r">
+    <button class="nav-cart" onclick="goCart()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1.5h1.6l1.4 6h5.8l1.2-4.5H3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.8" cy="11.5" r=".9" fill="currentColor"/><circle cx="9.8" cy="11.5" r=".9" fill="currentColor"/></svg>
+      Keranjang
+      <span class="cart-bubble" id="nav-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+  PAGE: HOME
+════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <!-- Left image: use aluna cover as hero -->
+    <div class="hero-img-side">
+      <img
+        src="assets/products/aluna-pleats/1.jpg"
+        alt="Aluna Pleats – Wears Nona"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <span class="hero-img-caption">Aluna Pleats · 2025</span>
+    </div>
+
+    <!-- Right text -->
+    <div class="hero-text-side">
+      <span class="hero-deco-num">01</span>
+
+      <div>
+        <p class="hero-season">Collection 2025</p>
+        <h1 class="hero-headline">
+          <span>Soft.</span>
+          <span><em>Romantic.</em></span>
+          <span>Yours.</span>
+        </h1>
+        <p class="hero-sub">
+          Pakaian yang dirancang untuk perempuan
+          yang mengenal dirinya. Setiap lekukan,
+          setiap warna — dipilih dengan satu tujuan.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-dark" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+            Lihat Koleksi
+          </button>
+          <button class="btn-outline" onclick="openProduct('aluna-pleats')">
+            Aluna Pleats →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="mi">Aluna Pleats <span class="mi-dot">◆</span></span>
+      <span class="mi">Naya Pleats <span class="mi-dot">◆</span></span>
+      <span class="mi">Soft Feminine Fashion <span class="mi-dot">◆</span></span>
+      <span class="mi">Wears Nona · 2025 <span class="mi-dot">◆</span></span>
+      <span class="mi">Made in Indonesia <span class="mi-dot">◆</span></span>
+      <span class="mi">Aluna Pleats <span class="mi-dot">◆</span></span>
+      <span class="mi">Naya Pleats <span class="mi-dot">◆</span></span>
+      <span class="mi">Soft Feminine Fashion <span class="mi-dot">◆</span></span>
+      <span class="mi">Wears Nona · 2025 <span class="mi-dot">◆</span></span>
+      <span class="mi">Made in Indonesia <span class="mi-dot">◆</span></span>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <section class="col-section" id="collection">
+    <div class="col-header">
+      <div>
+        <p class="col-eyebrow">The Collection</p>
+        <h2 class="col-title" style="font-family:var(--serif);font-weight:300;">Pleated Series</h2>
+      </div>
+      <span class="col-count">02</span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <div class="ed-banner">
+    <div class="ed-img">
+      <img src="assets/products/naya-pleats/1.jpg" alt="Naya Pleats" loading="lazy"/>
+    </div>
+    <div class="ed-body">
+      <p class="ed-eyebrow">Our Identity</p>
+      <h2 class="ed-title">
+        Dirancang untuk<br>
+        perempuan yang<br>
+        <em>tahu dirinya.</em>
+      </h2>
+      <p class="ed-body-text">
+        Wears Nona lahir dari keyakinan bahwa pakaian
+        adalah ekspresi diri yang paling jujur. Setiap
+        koleksi kami dibuat untuk merayakan keindahan
+        perempuan Indonesia yang sesungguhnya.
+      </p>
+      <button class="ed-link" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+        Temukan Koleksimu →
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">wears.<em>nona</em></div>
+        <p class="foot-tag">Soft feminine fashion untuk perempuan<br>yang percaya diri dan tahu dirinya.</p>
+      </div>
+      <div>
+        <p class="foot-h">Koleksi</p>
+        <button class="foot-a" onclick="openProduct('aluna-pleats')">Aluna Pleats</button>
+        <button class="foot-a" onclick="openProduct('naya-pleats')">Naya Pleats</button>
+      </div>
+      <div>
+        <p class="foot-h">Kontak</p>
+        <a class="foot-a" href="https://instagram.com/wearsnona" target="_blank">Instagram</a>
+        <a class="foot-a" href="https://wa.me/62" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 Wears Nona. All rights reserved.</span>
+      <span class="foot-copy">Made with care in Indonesia</span>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+<!-- ════════════════════════════════
+  PAGE: PRODUCT DETAIL
+════════════════════════════════ -->
+<div class="page" id="page-product">
+  <div class="pdp-layout">
+
+    <!-- GALLERY COL -->
+    <div class="gal-col">
+
+      <!-- Desktop gallery -->
+      <div class="gal-desktop">
+        <div class="gal-thumbs" id="gal-thumbs"></div>
+        <div class="gal-main">
+          <img class="gal-main-img" id="gal-main-img" src="" alt=""/>
+          <button class="gal-arrow gal-arrow-l" onclick="galStep(-1)" aria-label="Previous">
+            <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M8 2L2 8l6 6" stroke="#18100d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="gal-arrow gal-arrow-r" onclick="galStep(1)" aria-label="Next">
+            <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M2 2l6 6-6 6" stroke="#18100d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile swipe gallery -->
+      <div class="gal-mobile">
+        <div class="gal-swipe" id="gal-swipe"></div>
+        <div class="gal-dots" id="gal-dots"></div>
+      </div>
+    </div>
+
+    <!-- INFO COL -->
+    <div class="pdp-info-col">
+      <div class="pdp-crumb">
+        <button onclick="goHome()">Home</button>
+        <span class="crumb-sep">›</span>
+        <button onclick="goHome()">Koleksi</button>
+        <span class="crumb-sep">›</span>
+        <span id="pdp-crumb-name" style="color:var(--stone-light);"></span>
+      </div>
+
+      <p class="pdp-tag" id="pdp-tag"></p>
+      <h1 class="pdp-h1" id="pdp-h1"></h1>
+      <div class="pdp-price-wrap">
+        <span class="pdp-price-from">mulai dari</span>
+        <span class="pdp-price" id="pdp-price"></span>
+      </div>
+
+      <div class="pdp-divider"></div>
+
+      <!-- Motif selector -->
+      <div id="motif-section">
+        <div class="var-hd">
+          <span>Pilih Motif & Ukuran</span>
+          <span id="selected-motif-label"></span>
+        </div>
+        <div class="pills" id="motif-pills"></div>
+      </div>
+
+      <!-- Qty -->
+      <div class="var-hd" style="margin-top:.25rem;">Jumlah</div>
+      <div class="qty-wrap">
+        <div class="qty-box">
+          <button class="qb" onclick="adjQty(-1)">−</button>
+          <span class="qv" id="qty-val">1</span>
+          <button class="qb" onclick="adjQty(1)">+</button>
+        </div>
+        <span style="font-size:.68rem;color:var(--stone);">Tersedia</span>
+      </div>
+
+      <button class="atc" id="atc-btn" onclick="doAddToCart()">
+        Tambah ke Keranjang
+      </button>
+
+      <div class="pdp-divider"></div>
+
+      <!-- Accordion -->
+      <div id="accordion">
+        <div class="acc-row" onclick="togAcc(this)">
+          <span class="acc-key">Deskripsi</span>
+          <span class="acc-ico">+</span>
+        </div>
+        <div class="acc-body" id="pdp-acc-desc"></div>
+
+        <div class="acc-row" onclick="togAcc(this)">
+          <span class="acc-key">Detail & Perawatan</span>
+          <span class="acc-ico">+</span>
+        </div>
+        <div class="acc-body">
+          Bahan ringan dan breathable, nyaman untuk aktivitas seharian.
+          Cuci tangan atau mesin gentle cycle. Jangan diperas.
+          Setrika suhu rendah. Hindari pemutih.
+        </div>
+
+        <div class="acc-row" onclick="togAcc(this)">
+          <span class="acc-key">Pengiriman & Pengembalian</span>
+          <span class="acc-ico">+</span>
+        </div>
+        <div class="acc-body">
+          Pesanan diproses 1–2 hari kerja setelah pembayaran dikonfirmasi.
+          Pengiriman ke seluruh Indonesia via JNE / J&T / SiCepat.
+          Pengembalian barang dapat dilakukan dalam 3 hari jika terdapat cacat produksi.
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-product -->
+
+<!-- ════════════════════════════════
+  PAGE: CART / CHECKOUT
+════════════════════════════════ -->
+<div class="page" id="page-cart">
+  <div class="cart-topbar">
+    <button class="cart-back" onclick="goBack()">← Kembali</button>
+    <span class="cart-topbar-brand">wears.<em>nona</em></span>
+  </div>
+
+  <div class="cart-wrap">
+
+    <!-- LEFT -->
+    <div>
+      <div class="cpanel">
+        <div class="cpanel-h">Keranjang</div>
+        <div id="cart-items"></div>
+      </div>
+
+      <div class="cpanel">
+        <div class="cpanel-h">Data Pembeli</div>
+        <div class="frow">
+          <div class="fld">
+            <label>Nama Lengkap *</label>
+            <input id="f-nama" type="text" placeholder="Nama kamu…"/>
+          </div>
+          <div class="fld">
+            <label>WhatsApp *</label>
+            <input id="f-hp" type="tel" placeholder="08xxxxxxxxxx"/>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Alamat Pengiriman *</label>
+          <textarea id="f-alamat" placeholder="Jalan, kelurahan, kecamatan, kota, kode pos…"></textarea>
+        </div>
+        <div class="fld">
+          <label>Catatan (opsional)</label>
+          <textarea id="f-catatan" placeholder="Request khusus, warna preferensi, dll…" style="min-height:55px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="cpanel">
+        <div class="cpanel-h">Pembayaran</div>
+
+        <div class="pay-grid">
+          <div class="pay-opt" onclick="selPay('bca',this)">
+            <div class="pay-opt-logo">BCA</div>
+            <div class="pay-opt-sub">Transfer</div>
+          </div>
+          <div class="pay-opt" onclick="selPay('seabank',this)">
+            <div class="pay-opt-logo">SeaBank</div>
+            <div class="pay-opt-sub">Transfer</div>
+          </div>
+          <div class="pay-opt" onclick="selPay('qris',this)">
+            <div class="pay-opt-logo">QRIS</div>
+            <div class="pay-opt-sub">Scan</div>
+          </div>
+        </div>
+
+        <div class="pay-info" id="pi-bca">
+          <div class="pay-info-bank">BCA</div>
+          <div class="pay-info-num">1234 5678 90</div>
+          <div class="pay-info-name">a.n. Wears Nona</div>
+          <button class="copy-btn" onclick="copyNum('1234567890')">Salin Nomor</button>
+        </div>
+        <div class="pay-info" id="pi-seabank">
+          <div class="pay-info-bank">SeaBank</div>
+          <div class="pay-info-num">0987 6543 21</div>
+          <div class="pay-info-name">a.n. Wears Nona</div>
+          <button class="copy-btn" onclick="copyNum('0987654321')">Salin Nomor</button>
+        </div>
+        <div class="pay-info" id="pi-qris">
+          <div class="qris-box">
+            <!--
+              Ganti dengan tag img di bawah setelah kamu punya file QRIS:
+              <img src="assets/qris.png" alt="QRIS Wears Nona"/>
+            -->
+            <div style="height:140px;display:flex;align-items:center;justify-content:center;background:var(--warm);border-radius:6px;">
+              <span style="font-size:.65rem;color:var(--stone);text-align:center;line-height:1.7;">
+                Letakkan file QRIS di<br><code style="font-size:.6rem;">assets/qris.png</code>
+              </span>
+            </div>
+            <div class="qris-hint">Scan QR code ini dengan aplikasi e-wallet atau mobile banking kamu</div>
+          </div>
+        </div>
+
+        <!-- Upload proof -->
+        <div class="fld" style="margin-top:1rem;">
+          <label>Bukti Transfer *</label>
+          <div class="upzone" id="upzone">
+            <input type="file" id="proof-file" accept="image/*" onchange="handleProof(this.files[0])"/>
+            <div class="up-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+            </div>
+            <div class="up-txt">Klik atau drag & drop</div>
+            <div class="up-sub">JPG, PNG · maks 5MB</div>
+          </div>
+          <div id="proof-wrap">
+            <img id="proof-preview-img" src="" alt="Bukti"/>
+            <button class="proof-rm" onclick="clearProof()">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cpanel">
+        <div class="cpanel-h">Ringkasan</div>
+        <div id="sum-lines"></div>
+        <div class="sum-divider"></div>
+        <div class="sum-row">
+          <span>Ongkos Kirim</span>
+          <span style="font-style:italic;font-size:.68rem;">via WA</span>
+        </div>
+        <div class="sum-divider"></div>
+        <div class="sum-total">
+          <span>Total</span>
+          <span id="sum-total"></span>
+        </div>
+        <button class="submit" id="submit-btn" onclick="submitOrder()">Kirim Pesanan</button>
+        <p class="submit-note">
+          Konfirmasi pesanan akan kami kirim via WhatsApp<br>dalam 1×24 jam kerja.
+        </p>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-cart -->
+
+<!-- SUCCESS MODAL -->
+<div id="success">
+  <div class="scard">
+    <div class="s-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </div>
+    <h2 class="s-title">Pesanan Diterima</h2>
+    <p class="s-sub">Terima kasih sudah memilih Wears Nona.<br>Kami akan menghubungimu via WhatsApp.</p>
+    <div class="s-box">
+      <div class="s-oid" id="s-oid">—</div>
+      Estimasi konfirmasi · 1×24 jam kerja
+    </div>
+    <button class="s-btn" onclick="resetAll()">Kembali ke Beranda</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ════════════════════════════════
+  SCRIPT
+════════════════════════════════ -->
+<script>
+/* ─── CONFIG ─────────────────────────────── */
+const GAS = "https://script.google.com/macros/s/AKfycbzGKZcJMkrW7Wcs6G2dHTDl-taig5vjsmbO7VHLJ_zHlXbW0x4e0pc9rnRSvFMjsm8QAA/exec";
+
+/* ─── CATALOG ────────────────────────────── */
+/*
+  Struktur folder:
+  assets/products/aluna-pleats/1.jpg … 5.jpg
+  assets/products/naya-pleats/1.jpg  … 5.jpg
+
+  Untuk menambah produk baru: duplikasi salah satu objek di bawah,
+  ganti id, name, folder, dan motifs sesuai produk baru.
+*/
+const CATALOG = [
+  {
+    id: "aluna-pleats",
+    name: "Aluna Pleats",
+    tag: "Soft Pleat Series",
+    badge: "best",
+    folder: "assets/products/aluna-pleats",
+    images: [1,2,3,4,5].map(n => `assets/products/aluna-pleats/${n}.jpg`),
+    desc: "Aluna Pleats hadir dengan siluet plisket yang mengalir lembut mengikuti setiap gerakan. Dipotong untuk menonjolkan keanggunan alami tubuh perempuan, cocok untuk tampilan kasual maupun semi-formal yang elegan.",
+    motifs: [
+      { label:"Floral Pink · S/M",   harga:139900 },
+      { label:"Floral Pink · L/XL",  harga:144900 },
+      { label:"Polkadot Biru · S/M", harga:139900 },
+      { label:"Polkadot Biru · L/XL",harga:144900 },
+    ]
+  },
+  {
+    id: "naya-pleats",
+    name: "Naya Pleats",
+    tag: "Soft Pleat Series",
+    badge: "new",
+    folder: "assets/products/naya-pleats",
+    images: [1,2,3,4,5].map(n => `assets/products/naya-pleats/${n}.jpg`),
+    desc: "Naya Pleats membawa karakter feminin yang kuat namun tetap lembut. Detail plisket halus pada bagian depan memberikan dimensi visual yang elegan, menjadikannya pilihan sempurna dari pagi hingga malam.",
+    motifs: [
+      { label:"Dusty Rose · S/M",   harga:149900 },
+      { label:"Dusty Rose · L/XL",  harga:154900 },
+      { label:"Sage Green · S/M",   harga:149900 },
+      { label:"Sage Green · L/XL",  harga:154900 },
+    ]
+  }
+];
+
+/* ─── STATE ──────────────────────────────── */
+let cart        = JSON.parse(localStorage.getItem("wn-cart") || "[]");
+let activeProd  = null;
+let selMotif    = null;
+let qty         = 1;
+let galIdx      = 0;
+let payMethod   = "";
+let proofB64    = "";
+let proofFileObj= null;
+let prevPage    = "home";
+
+/* ─── ROUTING ────────────────────────────── */
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  window.scrollTo(0,0);
+  syncNav(id);
+}
+function goHome(){ prevPage="home"; showPage("home"); }
+function goCart(){ prevPage="cart"; showPage("cart"); renderCart(); }
+function goBack(){
+  if(prevPage==="product"&&activeProd) showPage("product");
+  else goHome();
+}
+
+function syncNav(page){
+  const nav = document.getElementById("nav");
+  if(page==="home"){
+    nav.classList.remove("solid");
+    nav.querySelector(".nav-logo").style.color="white";
+  } else {
+    nav.classList.add("solid");
+    nav.querySelector(".nav-logo").style.color="";
+  }
+}
+
+/* nav scroll */
+window.addEventListener("scroll",()=>{
+  if(!document.getElementById("page-home").classList.contains("active")) return;
+  const solid = window.scrollY>80;
+  const nav = document.getElementById("nav");
+  nav.classList.toggle("solid",solid);
+  nav.querySelector(".nav-logo").style.color = solid?"":"white";
+},{passive:true});
+
+/* ─── HOMEPAGE GRID ──────────────────────── */
+function renderGrid(){
+  document.getElementById("pgrid").innerHTML = CATALOG.map(p=>{
+    const min = Math.min(...p.motifs.map(m=>m.harga));
+    const badge = p.badge==="best"
+      ? `<span class="pcard-badge b-best">Best Seller</span>`
+      : `<span class="pcard-badge b-new">New</span>`;
+    return `
+      <article class="pcard" onclick="openProduct('${p.id}')">
+        <div class="pcard-img">
+          <img
+            src="${p.images[0]}"
+            alt="${p.name}"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          />
+          ${badge}
+          <button class="pcard-cta">Lihat Produk</button>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-name">${p.name}</div>
+          <div class="pcard-sub">${p.tag}</div>
+          <div class="pcard-price">
+            <span class="pcard-from">mulai </span>${fmt(min)}
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+/* ─── PRODUCT DETAIL ─────────────────────── */
+function openProduct(id){
+  const p = CATALOG.find(x=>x.id===id);
+  if(!p) return;
+  activeProd = p;
+  selMotif   = null;
+  qty        = 1;
+  galIdx     = 0;
+  prevPage   = "product";
+
+  // breadcrumb + meta
+  document.getElementById("pdp-crumb-name").textContent = p.name;
+  document.getElementById("pdp-tag").textContent = p.tag;
+  document.getElementById("pdp-h1").textContent  = p.name;
+  document.getElementById("pdp-price").textContent= fmt(Math.min(...p.motifs.map(m=>m.harga)));
+  document.getElementById("qty-val").textContent  = 1;
+  document.getElementById("selected-motif-label").textContent="";
+  document.getElementById("pdp-acc-desc").textContent = p.desc;
+
+  // build galleries
+  buildGalleryDesktop(p.images);
+  buildGalleryMobile(p.images);
+
+  // motif pills
+  const pills = document.getElementById("motif-pills");
+  pills.innerHTML = p.motifs.map(m=>`
+    <button class="pill" onclick="pickMotif(this,'${m.label}',${m.harga})">
+      ${m.label}
+    </button>`).join("");
+
+  showPage("product");
+}
+
+/* Desktop gallery */
+function buildGalleryDesktop(imgs){
+  const thumbs = document.getElementById("gal-thumbs");
+  thumbs.innerHTML = imgs.map((src,i)=>`
+    <div class="gal-thumb ${i===0?"active":""}" onclick="setGalImg(${i})" data-i="${i}">
+      <img src="${src}" alt="foto ${i+1}" loading="lazy"/>
+    </div>`).join("");
+
+  const main = document.getElementById("gal-main-img");
+  main.src = imgs[0];
+  main.alt = activeProd.name;
+}
+
+function setGalImg(i){
+  galIdx = i;
+  const main = document.getElementById("gal-main-img");
+  main.classList.add("fade");
+  setTimeout(()=>{
+    main.src = activeProd.images[i];
+    main.classList.remove("fade");
+  },200);
+  document.querySelectorAll(".gal-thumb").forEach((t,j)=>{
+    t.classList.toggle("active",j===i);
+  });
+  // sync mobile
+  const swipe = document.getElementById("gal-swipe");
+  swipe.scrollTo({left:swipe.offsetWidth*i, behavior:"smooth"});
+}
+
+function galStep(dir){
+  const len = activeProd.images.length;
+  setGalImg((galIdx+dir+len)%len);
+}
+
+/* Mobile swipe gallery */
+function buildGalleryMobile(imgs){
+  const swipe = document.getElementById("gal-swipe");
+  swipe.innerHTML = imgs.map((src,i)=>`
+    <div class="gal-swipe-item">
+      <img src="${src}" alt="foto ${i+1}" loading="lazy"/>
+    </div>`).join("");
+
+  const dots = document.getElementById("gal-dots");
+  dots.innerHTML = imgs.map((_,i)=>`
+    <button class="gal-dot ${i===0?"active":""}" onclick="swipeToImg(${i})"></button>`).join("");
+
+  // update dots on scroll
+  swipe.addEventListener("scroll",()=>{
+    const idx = Math.round(swipe.scrollLeft/swipe.offsetWidth);
+    galIdx = idx;
+    document.querySelectorAll(".gal-dot").forEach((d,j)=>d.classList.toggle("active",j===idx));
+    document.querySelectorAll(".gal-thumb").forEach((t,j)=>t.classList.toggle("active",j===idx));
+    document.getElementById("gal-main-img").src = activeProd.images[idx]||activeProd.images[0];
+  },{passive:true});
+}
+
+function swipeToImg(i){
+  const swipe = document.getElementById("gal-swipe");
+  swipe.scrollTo({left:swipe.offsetWidth*i, behavior:"smooth"});
+}
+
+/* Touch swipe on desktop main image (optional bonus) */
+let tsX=0;
+document.getElementById("gal-main-img").addEventListener("touchstart",e=>{tsX=e.touches[0].clientX;},{passive:true});
+document.getElementById("gal-main-img").addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].clientX-tsX;
+  if(Math.abs(dx)>40) galStep(dx<0?1:-1);
+},{passive:true});
+
+/* ─── MOTIF PICKER ───────────────────────── */
+function pickMotif(el,label,harga){
+  document.querySelectorAll("#motif-pills .pill").forEach(b=>b.classList.remove("on"));
+  el.classList.add("on");
+  selMotif={label,harga};
+  document.getElementById("pdp-price").textContent=fmt(harga);
+  document.getElementById("selected-motif-label").textContent=label;
+}
+
+function adjQty(d){
+  qty=Math.max(1,qty+d);
+  document.getElementById("qty-val").textContent=qty;
+}
+
+/* ─── ADD TO CART ────────────────────────── */
+function doAddToCart(){
+  if(!selMotif){ toast("Pilih motif & ukuran dulu 🌸"); return; }
+  const key = activeProd.id+"|"+selMotif.label;
+  const ex  = cart.find(c=>c.key===key);
+  if(ex){ ex.qty+=qty; }
+  else {
+    cart.push({
+      key, id:activeProd.id,
+      name:activeProd.name,
+      img:activeProd.images[0],
+      motif:selMotif.label,
+      harga:selMotif.harga,
+      qty
+    });
+  }
+  saveCart();
+  toast(`${activeProd.name} ditambahkan ke keranjang`);
+  setTimeout(()=>goCart(),800);
+}
+
+/* ─── CART ───────────────────────────────── */
+function renderCart(){
+  const el=document.getElementById("cart-items");
+  if(!cart.length){
+    el.innerHTML=`<div style="text-align:center;padding:2rem 1rem;font-size:.8rem;color:var(--stone);">
+      Keranjangmu masih kosong.
+      <br><button onclick="goHome()" style="margin-top:.6rem;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--petal);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Mulai Belanja</button>
+    </div>`;
+  } else {
+    el.innerHTML=cart.map((c,i)=>`
+      <div class="ci">
+        <div class="ci-img">
+          <img src="${c.img}" alt="${c.name}" onerror="this.style.visibility='hidden'"/>
+        </div>
+        <div class="ci-body">
+          <div class="ci-name">${c.name}</div>
+          <div class="ci-meta">${c.motif}</div>
+          <div class="ci-foot">
+            <div class="ci-qty-ctrl">
+              <button class="cqb" onclick="cQty(${i},-1)">−</button>
+              <span class="cqv">${c.qty}</span>
+              <button class="cqb" onclick="cQty(${i},1)">+</button>
+            </div>
+            <div class="ci-price">${fmt(c.harga*c.qty)}</div>
+          </div>
+          <button class="ci-del" onclick="cDel(${i})">Hapus</button>
+        </div>
+      </div>`).join("");
+  }
+  // summary
+  const lines=document.getElementById("sum-lines");
+  let total=0;
+  lines.innerHTML=cart.map(c=>{
+    const s=c.harga*c.qty; total+=s;
+    return `<div class="sum-row"><span>${c.name} ×${c.qty}</span><span>${fmt(s)}</span></div>`;
+  }).join("");
+  document.getElementById("sum-total").textContent=fmt(total);
+}
+
+function cQty(i,d){ cart[i].qty+=d; if(cart[i].qty<1)cart.splice(i,1); saveCart(); renderCart(); }
+function cDel(i){ cart.splice(i,1); saveCart(); renderCart(); }
+
+/* ─── PAYMENT ────────────────────────────── */
+function selPay(m,el){
+  payMethod=m;
+  document.querySelectorAll(".pay-opt").forEach(o=>o.classList.remove("on"));
+  el.classList.add("on");
+  document.querySelectorAll(".pay-info").forEach(d=>d.classList.remove("show"));
+  document.getElementById("pi-"+m).classList.add("show");
+}
+function copyNum(n){ navigator.clipboard.writeText(n).then(()=>toast("Nomor disalin ✓")); }
+
+/* ─── UPLOAD ─────────────────────────────── */
+function handleProof(file){
+  if(!file) return;
+  if(file.size>5*1024*1024){ toast("File terlalu besar (maks 5MB)"); return; }
+  proofFileObj=file;
+  const r=new FileReader();
+  r.onload=e=>{
+    proofB64=e.target.result.split(",")[1];
+    document.getElementById("proof-preview-img").src=e.target.result;
+    document.getElementById("proof-wrap").style.display="block";
+  };
+  r.readAsDataURL(file);
+}
+function clearProof(){
+  proofFileObj=null; proofB64="";
+  document.getElementById("proof-file").value="";
+  document.getElementById("proof-wrap").style.display="none";
+}
+const uz=document.getElementById("upzone");
+uz.addEventListener("dragover",e=>{e.preventDefault();uz.classList.add("drag");});
+uz.addEventListener("dragleave",()=>uz.classList.remove("drag"));
+uz.addEventListener("drop",e=>{
+  e.preventDefault();uz.classList.remove("drag");
+  const f=e.dataTransfer.files[0]; if(f) handleProof(f);
+});
+
+/* ─── SUBMIT ─────────────────────────────── */
+async function submitOrder(){
+  const nama  =document.getElementById("f-nama").value.trim();
+  const hp    =document.getElementById("f-hp").value.trim();
+  const alamat=document.getElementById("f-alamat").value.trim();
+  const catatan=document.getElementById("f-catatan").value.trim();
+
+  if(!cart.length){ toast("Keranjang masih kosong!"); return; }
+  if(!nama||!hp||!alamat){ toast("Lengkapi nama, WA & alamat"); return; }
+  if(!payMethod){ toast("Pilih metode pembayaran dulu"); return; }
+  if(!proofFileObj){ toast("Upload bukti transfer dulu 📎"); return; }
+
+  const btn=document.getElementById("submit-btn");
+  btn.disabled=true; btn.textContent="Mengirim…";
+
+  const oid="WN-"+Date.now().toString(36).toUpperCase();
+  const total=cart.reduce((a,c)=>a+c.harga*c.qty,0);
+  const payload={
+    orderId:oid,
+    tanggal:new Date().toLocaleString("id-ID"),
+    nama,hp,alamat,catatan:catatan||"-",
+    metodeBayar:payMethod.toUpperCase(),
+    total,
+    cart:JSON.stringify(cart.map(c=>({
+      produk:c.name,motif:c.motif,qty:c.qty,harga:c.harga,subtotal:c.harga*c.qty
+    }))),
+    buktiBase64:proofB64,
+    buktiNama:proofFileObj.name
+  };
+  try{
+    await fetch(GAS,{method:"POST",mode:"no-cors",body:JSON.stringify(payload)});
+    document.getElementById("s-oid").textContent="Order ID: "+oid;
+    document.getElementById("success").classList.add("open");
+  } catch(_){ toast("Gagal terkirim. Coba lagi."); }
+  btn.disabled=false; btn.textContent="Kirim Pesanan";
+}
+
+function resetAll(){
+  cart=[];saveCart();
+  proofFileObj=null;proofB64="";payMethod="";
+  clearProof();
+  ["f-nama","f-hp","f-alamat","f-catatan"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("success").classList.remove("open");
+  goHome();
+}
+
+/* ─── ACCORDION ──────────────────────────── */
+function togAcc(row){
+  const body=row.nextElementSibling;
+  const ico=row.querySelector(".acc-ico");
+  const open=body.classList.toggle("open");
+  ico.classList.toggle("open",open);
+  ico.textContent=open?"−":"+";
+}
+
+/* ─── UTILS ──────────────────────────────── */
+function fmt(n){ return "Rp "+Number(n).toLocaleString("id-ID"); }
+function saveCart(){
+  localStorage.setItem("wn-cart",JSON.stringify(cart));
+  document.getElementById("nav-count").textContent=cart.reduce((a,c)=>a+c.qty,0);
+}
+let _toastT;
+function toast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("show");
+  clearTimeout(_toastT);
+  _toastT=setTimeout(()=>el.classList.remove("show"),3000);
+}
+
+/* ─── INIT ───────────────────────────────── */
+renderGrid();
+saveCart();
+syncNav("home");
+</script>
+</body>
+</html>
+HTMLEOF
+echo "done"
+Output
+done
